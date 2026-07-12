@@ -7,13 +7,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+@RestController
 @RequestMapping("api/auth")
 public class AuthController {
     @Autowired
     private AuthService service;
 
-    @PostMapping("register")
+    @PostMapping("signup")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request){
         String response = service.Register(request);
         return ResponseEntity.ok(response);

@@ -14,12 +14,14 @@ public class AuthService {
     @Autowired
     private UserRepo userRepo;
     public String Register(RegisterRequest request){
+        if(userRepo.findByEmail(request.getEmail()).isPresent()){
+            throw new RuntimeException("Email already registered");
+        }
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword());
         user.setRole(request.getRole());
-
         userRepo.save(user);
         return "User Registered Successfully";
     }

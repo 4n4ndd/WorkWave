@@ -16,7 +16,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String name;
+    @Column(unique = true, nullable = false)
     private String email;
+   // private String email;
     private String password;
     @Enumerated(EnumType.STRING)
     private Role role;
