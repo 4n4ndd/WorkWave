@@ -4,17 +4,23 @@ import com.WorkWave.JobPortal.Exception.JobNotFoundException;
 import com.WorkWave.JobPortal.Model.Jobs;
 import com.WorkWave.JobPortal.Repository.JobRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class JobService {
+
     @Autowired
     private JobRepo jobRepo;
 
-    public String createJobs(Jobs jobs) {
+    public String createJobs(Jobs jobs, String currentUserEmail) {
+
+        jobs.setCreatedBy(currentUserEmail);
+
         jobRepo.save(jobs);
+
         return "Job Created Successfully";
     }
 
@@ -23,29 +29,52 @@ public class JobService {
     }
 
     public Jobs getById(Long id) {
-        return jobRepo.findById(id).orElseThrow(()->new JobNotFoundException("Jobs Not Found"));
+        return jobRepo.findById(id)
+                .orElseThrow(() ->
+                        new JobNotFoundException("Job Not Found"));
     }
 
-    public Jobs updateJobById(Long id, Jobs job) {
-        Jobs updatedJob = jobRepo.findById(id).orElseThrow(()->new JobNotFoundException("No such Job for this id"));
-        if (!id.equals(job.getId())) {
-            throw new RuntimeException("Path ID and Body ID do not match");
+    public Jobs updateJobById(
+            Long id,
+            Jobs job,
+            String currentUserEmail) {
+
+        Jobs existingJob = jobRepo.findById(id)
+                .orElseThrow(() ->
+                        new JobNotFoundException("No such Job"));
+
+        if (!existingJob.getCreatedBy().equals(currentUserEmail)) {
+            throw new AccessDeniedException(
+                    "You are not authorized to update this job"
+            );
         }
-        //updatedJob.setId(job.getId());
-        updatedJob.setJobType(job.getJobType());
-        updatedJob.setCompany(job.getCompany());
-        updatedJob.setDescription(job.getDescription());
-        updatedJob.setLocation(job.getLocation());
-        updatedJob.setExperienceRequired(job.getExperienceRequired());
-        updatedJob.setTitle(job.getTitle());
-        return jobRepo.save(updatedJob);
+
+        existingJob.setTitle(job.getTitle());
+        existingJob.setCompany(job.getCompany());
+        existingJob.setDescription(job.getDescription());
+        existingJob.setLocation(job.getLocation());
+        existingJob.setJobType(job.getJobType());
+        existingJob.setExperienceRequired(
+                job.getExperienceRequired()
+        );
+
+        return jobRepo.save(existingJob);
     }
 
-    public boolean deleteJobById(Long id) {
-        if(!jobRepo.existsById(id)){
-            throw new JobNotFoundException("No such Jobs");
+    public void deleteJobById(
+            Long id,
+            String currentUserEmail) {
+
+        Jobs job = jobRepo.findById(id)
+                .orElseThrow(() ->
+                        new JobNotFoundException("No such Job"));
+
+        if (!job.getCreatedBy().equals(currentUserEmail)) {
+            throw new AccessDeniedException(
+                    "You are not authorized to delete this job"
+            );
         }
-         jobRepo.deleteById(id);
-        return true;
+
+        jobRepo.delete(job);
     }
 }

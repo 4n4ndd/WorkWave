@@ -1,7 +1,6 @@
 package com.WorkWave.JobPortal.Service;
 
-import com.WorkWave.JobPortal.DTO.ApplicationResponseDTO;
-import com.WorkWave.JobPortal.DTO.ApplyJobDTO;
+import com.WorkWave.JobPortal.DTO.*;
 import com.WorkWave.JobPortal.Enum.ApplicationStatus;
 import com.WorkWave.JobPortal.Exception.*;
 import com.WorkWave.JobPortal.Model.*;

@@ -15,7 +15,7 @@ public class AuthController {
 
     @PostMapping("signup")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request){
-        String response = service.Register(request);
+        String response = service.register(request);
         return ResponseEntity.ok(response);
     }
     @PostMapping("login")

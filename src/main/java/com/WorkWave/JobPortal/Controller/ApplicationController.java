@@ -21,20 +21,13 @@ public class ApplicationController {
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<ApplicationResponseDTO>> getApplicationsByUser(
-            @PathVariable Long userId) {
-
-        List<ApplicationResponseDTO> applications =
-                applicationService.getApplicationsByUser(userId);
-
+    public ResponseEntity<List<ApplicationResponseDTO>> getApplicationsByUser(@PathVariable Long userId) {
+        List<ApplicationResponseDTO> applications = applicationService.getApplicationsByUser(userId);
         return ResponseEntity.ok(applications);
     }
     @GetMapping("/job/{jobId}")
-    public ResponseEntity<List<ApplicationResponseDTO>> getApplicationsByJob(
-            @PathVariable Long jobId) {
+    public ResponseEntity<List<ApplicationResponseDTO>> getApplicationsByJob(@PathVariable Long jobId) {
 
-        return ResponseEntity.ok(
-                applicationService.getApplicationsByJob(jobId)
-        );
+        return ResponseEntity.ok(applicationService.getApplicationsByJob(jobId));
     }
 }
