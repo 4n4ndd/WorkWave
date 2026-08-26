@@ -4,6 +4,7 @@ import com.WorkWave.JobPortal.Model.Jobs;
 import com.WorkWave.JobPortal.Service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +24,7 @@ public class JobController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public List<Jobs> getAllJobs() {
         return service.getAll();
     }
